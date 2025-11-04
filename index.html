@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Illumine Beauty - Votre boutique de maquillage</title>
+
+    <!-- Liens vers Bootstrap, icônes et polices -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Couleurs principales */
+      :root {
+        --nude-1: #fbf7f4;
+        --nude-2: #efe3d7;
+        --accent: #c97ba5;
+        --dark: #3f2f34;
+        --muted: #7b6959;
+        --card-bg: #ffffff;
+      }
+
+      /* Réglages de base */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        margin: 0;
+        background: var(--nude-1);
+        color: var(--dark);
+      }
+
+      /* Barre de navigation */
+      .navbar {
+        background: linear-gradient(180deg, #fff, var(--nude-1));
+        box-shadow: 0 6px 18px rgba(63, 52, 40, 0.04);
+      }
+      .logo-mark {
+        display: inline-block;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), #e0b0d2);
+        color: #fff;
+        text-align: center;
+        line-height: 36px;
+        font-weight: 700;
+        margin-right: 0.6rem;
+      }
+      .brand-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.05rem;
+        color: var(--dark);
+      }
+      .nav-link {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .nav-link:hover {
+        color: var(--accent);
+      }
+
+      /* Section d'accueil (Hero) */
+      .hero {
+        background-image: url("https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=1600&q=80");
+        background-size: cover;
+        background-position: center;
+        height: 62vh;
+        display: flex;
+        align-items: center;
+      }
+      .hero .overlay {
+        background: rgba(255, 255, 255, 0.86);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 14px 40px rgba(63, 52, 40, 0.08);
+      }
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        color: var(--dark);
+      }
+      .hero p.lead {
+        color: var(--muted);
+      }
+      .btn-primary {
+        background: linear-gradient(90deg, var(--accent), #d6a0c6);
+        border: none;
+        border-radius: 28px;
+        padding: 10px 22px;
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+      }
+
+      /* Section produits */
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        color: var(--dark);
+        text-align: center;
+      }
+      .products {
+        padding: 72px 0;
+      }
+      .products .card {
+        border-radius: 12px;
+        border: none;
+        background: var(--card-bg);
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+      }
+      .products .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 22px 48px rgba(63, 52, 40, 0.12);
+      }
+      .card-img-top {
+        height: 240px;
+        object-fit: cover;
+        width: 100%;
+      }
+      .price-badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-weight: 600;
+      }
+      .btn-outline-primary {
+        color: var(--accent);
+        border-color: var(--accent);
+        border-radius: 22px;
+        padding: 6px 10px;
+      }
+      .btn-outline-primary:hover {
+        background: linear-gradient(90deg, var(--accent), #d6a0c6);
+        color: #fff;
+        border-color: transparent;
+        transform: translateY(-3px);
+      }
+
+      /* Section à propos */
+      .about {
+        padding: 64px 0;
+      }
+      .about img {
+        border-radius: 12px;
+      }
+
+      /* Section contact */
+      .contact {
+        padding: 64px 0;
+        background: linear-gradient(180deg, #fff, var(--nude-1));
+      }
+      .contact .contact-form {
+        background: var(--card-bg);
+        padding: 24px;
+        border-radius: 12px;
+      }
+
+      /* Pied de page */
+      footer {
+        background: linear-gradient(90deg, var(--nude-2), #fbf7f4);
+        padding: 36px 0;
+        color: var(--muted);
+      }
+      .socials a {
+        color: var(--muted);
+        margin-right: 14px;
+      }
+      .socials a:hover {
+        color: var(--accent);
+      }
+
+      /* Responsive */
+      @media (max-width: 991px) {
+        .card-img-top {
+          height: 200px;
+        }
+        .hero {
+          height: 48vh;
+        }
+      }
+      @media (max-width: 575px) {
+        .card-img-top {
+          height: 160px;
+        }
+        .hero .overlay {
+          padding: 18px;
+        }
+        .hero h1 {
+          font-size: 1.4rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Barre de navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <span class="logo-mark">◐</span>
+          <span class="brand-title">Illumine Beauty</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#accueil">Accueil</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#produits">Produits</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#apropos">À propos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Section d'accueil -->
+    <header id="accueil" class="hero">
+      <div class="container overlay text-center">
+        <h1>Révélez votre beauté naturelle</h1>
+        <p class="lead">
+          Découvrez notre sélection de produits de maquillage de qualité pour
+          sublimer votre beauté au quotidien.
+        </p>
+        <a href="#produits" class="btn btn-primary">Découvrir nos produits</a>
+      </div>
+    </header>
+
+    <!-- Début du contenu principal -->
+    <main>
+      <!-- Section Produits -->
+      <section id="produits" class="products">
+        <div class="container">
+          <!-- Titre de la section -->
+          <h2 class="section-title mb-3">Nos produits phares</h2>
+          <p class="text-center text-muted mb-5">
+            Sélection nude & lumineuse — textures soyeuses, résultats
+            professionnels.
+          </p>
+
+          <!-- Grille des produits -->
+          <div class="row g-4">
+            <!-- Produit 1 -->
+            <div class="col-6 col-md-4 col-lg-3">
+              <div class="card h-100">
+                <div class="card-img-wrap">
+                  <img
+                    src="https://pharmacima.com/wp-content/uploads/2023/03/huda-beauty-nude-light-principle.jpg"
+                    class="card-img-top"
+                    alt="Palette de fards à paupières"
+                  />
+                  <div class="price-badge">34,90 €</div>
+                </div>
+                <div class="card-body text-center">
+                  <h5 class="card-title">Palette Nude Glow</h5>
+                  <p class="card-text">
+                    Palette de 12 nuances nude et dorées pour un regard lumineux
+                    et naturel.
+                  </p>
+                  <div class="d-grid">
+                    <a class="btn btn-outline-primary" href="#"
+                      >Acheter maintenant</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produit 2 -->
+            <div class="col-6 col-md-4 col-lg-3">
+              <div class="card h-100">
+                <div class="card-img-wrap">
+                  <img
+                    src="https://www.parfumdo.com/26635-thickbox_default/absolu-velvet-matte-rouge-a-levres-liquide-fini-mat.jpg"
+                    class="card-img-top"
+                    alt="Rouge à lèvres liquide"
+                  />
+                  <div class="price-badge">19,90 €</div>
+                </div>
+                <div class="card-body text-center">
+                  <h5 class="card-title">Rouge Velours Liquide</h5>
+                  <p class="card-text">
+                    Fini mat et tenue longue durée. 8 teintes disponibles.
+                  </p>
+                  <div class="d-grid">
+                    <a class="btn btn-outline-primary" href="#"
+                      >Acheter maintenant</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produit 3 -->
+            <div class="col-6 col-md-4 col-lg-3">
+              <div class="card h-100">
+                <div class="card-img-wrap">
+                  <img
+                    src="https://pharmacima.com/wp-content/uploads/2024/02/fond-de-teint-sheglam-1.png"
+                    class="card-img-top"
+                    alt="Fond de teint"
+                  />
+                  <div class="price-badge">29,90 €</div>
+                </div>
+                <div class="card-body text-center">
+                  <h5 class="card-title">Fond de Teint Hydratant</h5>
+                  <p class="card-text">
+                    Couvrance modulable, enrichi en agents hydratants.
+                  </p>
+                  <div class="d-grid">
+                    <a class="btn btn-outline-primary" href="#"
+                      >Acheter maintenant</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produit 4 -->
+            <div class="col-6 col-md-4 col-lg-3">
+              <div class="card h-100">
+                <div class="card-img-wrap">
+                  <img
+                    src="https://giftaholicc.com/cdn/shop/products/19088236_fpx.webp?v=1662081521"
+                    class="card-img-top"
+                    alt="Mascara"
+                  />
+                  <div class="price-badge">24,90 €</div>
+                </div>
+                <div class="card-body text-center">
+                  <h5 class="card-title">Mascara Volume Intense</h5>
+                  <p class="card-text">
+                    Cils volumineux et séparés sans paquets.
+                  </p>
+                  <div class="d-grid">
+                    <a class="btn btn-outline-primary" href="#"
+                      >Acheter maintenant</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produit 5 -->
+            <div class="col-6 col-md-4 col-lg-3">
+              <div class="card h-100">
+                <div class="card-img-wrap">
+                  <img
+                    src="https://m.media-amazon.com/images/I/61QPpFIkOuL._SL1200_.jpg"
+                    class="card-img-top"
+                    alt="Blush"
+                  />
+                  <div class="price-badge">14,90 €</div>
+                </div>
+                <div class="card-body text-center">
+                  <h5 class="card-title">Blush Rosé Doux</h5>
+                  <p class="card-text">Teinte fraîche pour un éclat naturel.</p>
+                  <div class="d-grid">
+                    <a class="btn btn-outline-primary" href="#"
+                      >Acheter maintenant</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produit 6 -->
+            <div class="col-6 col-md-4 col-lg-3">
+              <div class="card h-100">
+                <div class="card-img-wrap">
+                  <img
+                    src="https://www.pharmaly-dz.com/wp-content/uploads/2025/04/hudabeauty-3.png"
+                    class="card-img-top"
+                    alt="Poudre"
+                  />
+                  <div class="price-badge">18,50 €</div>
+                </div>
+                <div class="card-body text-center">
+                  <h5 class="card-title">Poudre Libre Illumine</h5>
+                  <p class="card-text">
+                    Fixe le maquillage et matifie sans alourdir.
+                  </p>
+                  <div class="d-grid">
+                    <a class="btn btn-outline-primary" href="#"
+                      >Acheter maintenant</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produit 7 -->
+            <div class="col-6 col-md-4 col-lg-3">
+              <div class="card h-100">
+                <div class="card-img-wrap">
+                  <img
+                    src="https://www.kikocosmetics.com/_next/image?url=https%3A%2F%2Fassets.joqhl8w6.on-eva.io%2Fblob%2F9e727f81-562b-4e8b-35fa-79a0cf0ba501&q=75&w=3840&av=v1"
+                    class="card-img-top"
+                    alt="Pinceaux"
+                  />
+                  <div class="price-badge">16,50 €</div>
+                </div>
+                <div class="card-body text-center">
+                  <h5 class="card-title">Set Pinceaux Pro</h5>
+                  <p class="card-text">
+                    Finitions professionnelles, fibres douces.
+                  </p>
+                  <div class="d-grid">
+                    <a class="btn btn-outline-primary" href="#"
+                      >Acheter maintenant</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produit 8 -->
+            <div class="col-6 col-md-4 col-lg-3">
+              <div class="card h-100">
+                <div class="card-img-wrap">
+                  <img
+                    src="https://dukken.com/wp-content/uploads/2025/02/img_8488-600x587.jpeg"
+                    class="card-img-top"
+                    alt="Highlighter"
+                  />
+                  <div class="price-badge">21,00 €</div>
+                </div>
+                <div class="card-body text-center">
+                  <h5 class="card-title">Highlighter Illumine</h5>
+                  <p class="card-text">Éclat doré et subtil, effet naturel.</p>
+                  <div class="d-grid">
+                    <a class="btn btn-outline-primary" href="#"
+                      >Acheter maintenant</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Fin de la grille -->
+        </div>
+      </section>
+
+      <!-- Section À propos -->
+      <section id="apropos" class="about">
+        <div class="container">
+          <div class="row align-items-center g-4">
+            <div class="col-md-6">
+              <!-- Image illustrant la boutique -->
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCaTX2L0I2401u9fkcWsr6ZcE2dadZIRkkDg&s"
+                alt="Illumine boutique"
+                class="img-fluid rounded"
+              />
+            </div>
+            <div class="col-md-6">
+              <!-- Texte de présentation -->
+              <h3 class="mb-3">À propos</h3>
+              <p class="text-muted">
+                Illumine Beauty propose des produits formulés pour sublimer la
+                peau sans la masquer. Notre collection nude est pensée pour
+                toutes les carnations et vise un rendu naturel, lumineux et
+                raffiné.
+              </p>
+              <ul class="list-unstyled text-muted">
+                <li>Produits testés dermatologiquement</li>
+                <li>Ingrédients de qualité</li>
+                <li>Service client dédié</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Contact -->
+      <section id="contact" class="contact">
+        <div class="container">
+          <h3 class="text-center mb-4">Contact</h3>
+          <div class="row justify-content-center">
+            <div class="col-lg-8">
+              <!-- Formulaire de contact -->
+              <form class="contact-form">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Nom"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <input
+                      type="email"
+                      class="form-control"
+                      placeholder="Adresse e-mail"
+                      required
+                    />
+                  </div>
+                  <div class="col-12">
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Objet"
+                    />
+                  </div>
+                  <div class="col-12">
+                    <textarea
+                      class="form-control"
+                      rows="5"
+                      placeholder="Votre message"
+                    ></textarea>
+                  </div>
+                  <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-primary">
+                      Envoyer
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+      <div class="container">
+        <div class="row footer-content gy-4">
+          <!-- Bloc 1 : logo et réseaux -->
+          <div class="col-md-3">
+            <h5 class="text-uppercase" style="color: var(--accent)">
+              Illumine Beauty
+            </h5>
+            <p class="text-muted">
+              Votre destination beauté pour des produits de qualité et des
+              conseils experts.
+            </p>
+            <div class="socials">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-tiktok"></i></a>
+              <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+          </div>
+
+          <!-- Bloc 2 : liens boutique -->
+          <div class="col-md-3">
+            <h6 style="color: var(--accent)">Boutique</h6>
+            <ul class="list-unstyled">
+              <li><a href="#" class="text-muted">Nouveautés</a></li>
+              <li><a href="#" class="text-muted">Meilleures ventes</a></li>
+              <li><a href="#" class="text-muted">Offres spéciales</a></li>
+              <li><a href="#" class="text-muted">Marques</a></li>
+            </ul>
+          </div>
+
+          <!-- Bloc 3 : informations -->
+          <div class="col-md-3">
+            <h6 style="color: var(--accent)">Informations</h6>
+            <ul class="list-unstyled">
+              <li><a href="#" class="text-muted">À propos</a></li>
+              <li><a href="#" class="text-muted">Contact</a></li>
+              <li><a href="#" class="text-muted">Livraison</a></li>
+              <li><a href="#" class="text-muted">Retours</a></li>
+            </ul>
+          </div>
+
+          <!-- Bloc 4 : contact -->
+          <div class="col-md-3">
+            <h6 style="color: var(--accent)">Contact</h6>
+            <ul class="list-unstyled text-muted">
+              <li>
+                <i class="fas fa-map-marker-alt me-2"></i>123 Rue Beauté, Paris
+              </li>
+              <li><i class="fas fa-phone me-2"></i>+33 1 23 45 67 89</li>
+              <li>
+                <i class="fas fa-envelope me-2"></i>contact@illuminebeauty.fr
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bas de page -->
+        <div class="footer-bottom text-center mt-4 pt-3">
+          <small class="text-muted"
+            >&copy; 2025 Illumine Beauty. Tous droits réservés.</small
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- Script Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
